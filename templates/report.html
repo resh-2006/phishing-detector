@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><title>Report</title>
+<style>
+body{font-family:Arial;text-align:center;background:#0f172a;color:white;padding-top:30px}
+.box{background:white;color:black;width:750px;margin:auto;padding:20px;border-radius:15px;text-align:left}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #ccc;padding:8px;font-size:13px}
+th{background:#2563eb;color:white}
+</style>
+</head>
+<body>
+<h1>📄 MODULE 11 - Scan Report</h1>
+<div class="box">
+<h2>Malicious URL Detection - Final Report</h2>
+<p><b>Total Scans:</b> {{ total }}</p>
+<p><b>Generated On:</b> Project Demo</p>
+<table>
+<tr><th>Time</th><th>URL</th><th>Result</th><th>Risk Score</th></tr>
+{% for h in history %}
+<tr><td>{{ h.time }}</td><td>{{ h.url }}</td><td>{{ h.result }}</td><td>{{ h.risk }} / 100</td></tr>
+{% endfor %}
+</table>
+<br>
+<button onclick="window.print()">🖨️ Print / Save as PDF</button>
+<p><b>Conclusion:</b> System uses ML + Rule-Based + Blacklist + SSL + WHOIS to detect malicious URLs.</p>
+</div>
+<br><a href="/" style="color:white;">Back to Home</a>
+</body>
+</html>

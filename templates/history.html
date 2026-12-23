@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>History</title>
+<style>
+body{font-family:Arial;text-align:center;background:#0f172a;color:white;padding-top:30px}
+.box{background:white;color:black;width:750px;margin:auto;padding:20px;border-radius:15px}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #ccc;padding:8px;font-size:13px}
+th{background:#2563eb;color:white}
+</style>
+</head>
+<body>
+<h1>📜 Scan History</h1>
+<div class="box">
+<table>
+<tr><th>Time</th><th>URL</th><th>Result</th><th>Risk Score</th></tr>
+{% for h in history %}
+<tr><td>{{ h.time }}</td><td>{{ h.url }}</td><td>{{ h.result }}</td><td>{{ h.risk }} / 100</td></tr>
+{% endfor %}
+</table>
+{% if not history %}
+<p>No scans yet. Go check a URL!</p>
+{% endif %}
+</div>
+<br>
+<a href="/" style="color:white;">Back to Home</a> | <a href="/dashboard" style="color:white;">Dashboard</a> | <a href="/report" style="color:white;">Report</a>
+</body>
+</html>

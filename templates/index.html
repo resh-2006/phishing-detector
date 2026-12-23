@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Malicious URL Detection</title>
+<style>
+    body{font-family:Arial;text-align:center;background:linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),url('/static/bg.jpg');background-size:cover;background-position:center;color:white;padding:20px;margin:0}
+.top{font-size:14px;opacity:0.8}
+.box{background:rgba(255,255,255,0.1);backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,0.3);padding:24px;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,0.5)}
+input{width:90%;padding:14px;margin:10px;border-radius:25px;border:none;outline:none}
+button{padding:12px 35px;background:linear-gradient(90deg,#a855f7,#ec4899);color:white;border:none;border-radius:25px;font-size:16px;cursor:pointer}
+a{color:white;margin:8px;text-decoration:none;font-size:14px}
+/* CIRCLE GAUGE */
+.gauge{width:220px;height:220px;border-radius:50%;margin:20px auto;display:flex;align-items:center;justify-content:center;position:relative;background:conic-gradient(#22c55e 0deg 120deg,#eab308 120deg 240deg,#ef4444 240deg 360deg)}
+.gauge-inner{width:170px;height:170px;background:#1e1b4b;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gauge-inner h1{font-size:38px;margin:0}
+.gauge-inner p{margin:0;font-size:13px;opacity:0.7}
+.risk-bar{height:10px;background:#444;border-radius:10px;overflow:hidden;margin:15px 0}
+.risk-fill{height:100%;background:linear-gradient(90deg,#22c55e,#eab308,#ef4444)}
+.detail{background:rgba(255,255,255,0.1);padding:12px;border-radius:12px;text-align:left;font-size:14px;line-height:1.8}
+</style>
+</head>
+<body>
+<p class="top">🛡️ MALICIOUS URL DETECTION</p>
+<h1>Risk Analysis</h1>
+<div class="box">
+<form method="POST">
+<input type="text" name="url" placeholder="Paste URL - Ex: https://google.com" required><br>
+<button type="submit">CHECK NOW</button>
+</form>
+{% if result %}
+<div class="gauge"><div class="gauge-inner"><h1>{{ risk }}/100</h1><p>Total Score</p></div></div>
+<h2>{{ result }}</h2>
+<p style="font-size:13px;">URL: {{ url }}</p>
+<div class="risk-bar"><div class="risk-fill" style="width:{{ risk }}%"></div></div>
+<p style="font-size:12px;">Peer Group 68 &nbsp; | &nbsp; Potential 54 &nbsp; | &nbsp; Industry 91</p>
+<div class="detail">
+<b>🔍 Scan Details:</b><br>
+{% for d in details %}{{ d }}<br>{% endfor %}
+</div>
+{% else %}
+<div class="gauge"><div class="gauge-inner"><h1>--/100</h1><p>Total Score</p></div></div>
+<p style="font-size:13px;opacity:0.7;"> CHECK NOW!! <br></p>
+{% endif %}
+</div>
+<a href="/dashboard">📊 Dashboard</a> | <a href="/history">History</a> | <a href="/report">📄 Report</a> | <a href="/logout">Logout</a>
+</body>
+</html>
